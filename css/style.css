@@ -534,6 +534,18 @@ h2:focus {
   margin: 0 auto;
 }
 
+.result-profile-note {
+  color: var(--primary-dark);
+  font-size: 0.92rem;
+  font-weight: 600;
+  max-width: 46ch;
+  margin: 14px auto 0;
+}
+
+.result-profile-note strong {
+  font-weight: 800;
+}
+
 .section-title {
   font-size: 1.2rem;
   font-weight: 700;
