@@ -626,6 +626,47 @@ h2:focus {
 }
 
 /* -------------------------------------------------------------------
+   DEPOIMENTOS
+   ------------------------------------------------------------------- */
+.testimonials-section {
+  margin: 8px 0 36px;
+}
+
+.testimonials-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.testimonial-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.testimonial-stars {
+  color: #f5a623;
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.testimonial-quote {
+  font-size: 0.92rem;
+  color: var(--text);
+  margin: 0 0 8px;
+  line-height: 1.5;
+}
+
+.testimonial-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-faint);
+}
+
+/* -------------------------------------------------------------------
    OFERTA
    ------------------------------------------------------------------- */
 .offer {

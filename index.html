@@ -84,12 +84,6 @@
           <p class="result-profile-teaser" id="result-profile-teaser"></p>
         </div>
 
-        <div class="locked-section">
-          <h3 class="section-title">Existe muito mais no seu arquétipo...</h3>
-          <p class="section-sub">Estes pontos fazem parte da sua análise completa.</p>
-          <div class="locked-grid" id="locked-grid"></div>
-        </div>
-
         <div class="offer">
           <h3 class="offer-headline" id="offer-headline"></h3>
           <p class="offer-subheadline" id="offer-subheadline"></p>
@@ -110,6 +104,19 @@
           <button type="button" class="btn-primary btn-primary--accent" id="checkout-btn"></button>
 
           <ul class="offer-trust-notes" id="offer-trust-notes"></ul>
+        </div>
+
+        <div class="locked-section">
+          <h3 class="section-title">Existe muito mais no seu arquétipo...</h3>
+          <p class="section-sub">Estes pontos fazem parte da sua análise completa.</p>
+          <div class="locked-grid" id="locked-grid"></div>
+        </div>
+
+        <!-- Depoimentos: só aparece quando QUIZ_CONFIG.testimonials.enabled
+             estiver true e houver itens reais cadastrados em config.js. -->
+        <div class="testimonials-section" id="testimonials-section" hidden>
+          <h3 class="section-title" id="testimonials-title">O que dizem sobre o relatório completo</h3>
+          <div class="testimonials-grid" id="testimonials-grid"></div>
         </div>
 
         <div class="trust-section">

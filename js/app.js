@@ -320,6 +320,27 @@
   // -----------------------------------------------------------------
   // Oferta / checkout
   // -----------------------------------------------------------------
+  function initTestimonials() {
+    const testimonials = QUIZ_CONFIG.testimonials;
+    if (!testimonials || !testimonials.enabled || !testimonials.items.length) return;
+
+    const grid = document.getElementById("testimonials-grid");
+    grid.innerHTML = "";
+    testimonials.items.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "testimonial-card";
+      const stars = "★".repeat(Math.max(0, Math.min(5, item.stars || 5)));
+      card.innerHTML = `
+        <p class="testimonial-stars" aria-label="${item.stars || 5} de 5 estrelas">${stars}</p>
+        <p class="testimonial-quote">"${item.quote}"</p>
+        <p class="testimonial-name">${item.name}</p>
+      `;
+      grid.appendChild(card);
+    });
+
+    document.getElementById("testimonials-section").hidden = false;
+  }
+
   function initOffer() {
     const offer = QUIZ_CONFIG.offer;
     document.getElementById("offer-headline").textContent = offer.headline;
@@ -447,6 +468,7 @@
     Tracking.init();
     initStaticText();
     initOffer();
+    initTestimonials();
 
     els.startBtn.addEventListener("click", startQuiz);
 

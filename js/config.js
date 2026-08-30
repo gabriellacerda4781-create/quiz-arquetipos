@@ -418,6 +418,23 @@ const QUIZ_CONFIG = {
   },
 
   /* ---------------------------------------------------------------------
+   * DEPOIMENTOS
+   * -----------------------------------------------------------------------
+   * Só ative com depoimentos REAIS de quem comprou o relatório. Nunca
+   * invente nomes, notas ou textos — depoimento fabricado é o mesmo
+   * problema ético/legal de estatística fabricada (ver offer.countdown e
+   * o campo socialProof em "landing"): pode violar as políticas de
+   * anúncio do Meta/Google e quebra a confiança do público.
+   *
+   * Formato de cada item quando houver depoimentos reais:
+   *   { name: "Nome da pessoa", stars: 5, quote: "O que ela disse" }
+   * ------------------------------------------------------------------- */
+  testimonials: {
+    enabled: false,
+    items: [],
+  },
+
+  /* ---------------------------------------------------------------------
    * ENTREGA DO RELATÓRIO APÓS A COMPRA
    * -----------------------------------------------------------------------
    * Ao clicar em comprar, o site salva o arquétipo da pessoa no localStorage
