@@ -140,6 +140,17 @@
     });
 
     showScreen("quiz");
+
+    // "question_viewed" (a cada pergunta) é o par de "question_answered":
+    // comparando os dois no GA4 dá pra ver exatamente em qual pergunta as
+    // pessoas abrem mas não respondem (abandono).
+    Tracking.track("question_viewed", {
+      question_index: state.currentIndex + 1,
+      question_total: total,
+    });
+    if (state.currentIndex === total - 1) {
+      Tracking.track("quiz_reached_last_question", { question_total: total });
+    }
   }
 
   function handleAnswer(optionIndex, btnEl) {

@@ -6,9 +6,33 @@
  * leve por padrão. Quando você preencher um ID, o script correspondente
  * é injetado automaticamente na primeira chamada.
  *
- * Eventos disparados pelo app.js:
- *   page_view, quiz_started, question_answered, quiz_completed,
- *   result_viewed, checkout_clicked, purchase
+ * -----------------------------------------------------------------------
+ * FUNIL DE CONVERSÃO — mapeamento das 10 etapas para eventos GA4
+ * -----------------------------------------------------------------------
+ * Etapas 1-7 disparam daqui (do nosso site). Etapas 8-10 acontecem no
+ * domínio da Kiwify — configure o "Pixel do Google Analytics" nas
+ * configurações do produto na Kiwify (mesmo Measurement ID do
+ * QUIZ_CONFIG.tracking.googleAnalyticsId) para que caiam na MESMA
+ * propriedade GA4 e completem o funil automaticamente.
+ *
+ *  1. Visitou a página          -> page_view
+ *  2. Iniciou o quiz            -> quiz_started
+ *  3. Respondeu cada pergunta   -> question_answered (question_index)
+ *     (visualizou cada pergunta -> question_viewed, usado para medir
+ *      abandono: viewed sem o answered correspondente = desistiu ali)
+ *  4. Chegou à última pergunta  -> quiz_reached_last_question
+ *  5. Clicou para ver resultado -> quiz_completed (dispara ao responder
+ *     a última pergunta, logo antes da tela de análise)
+ *  6. Visualizou o resultado    -> result_viewed
+ *  7. Clicou na oferta          -> checkout_clicked
+ *  8. Iniciou o checkout        -> pixel da Kiwify (visita ao checkout)
+ *  9. Iniciou o pagamento       -> pixel da Kiwify (pix/boleto gerado)
+ * 10. Pagamento aprovado        -> pixel da Kiwify (evento "purchase")
+ *
+ * Origem de tráfego (TikTok Ads, Instagram, Google, direto): o GA4 já
+ * captura isso sozinho a partir dos parâmetros utm_source/utm_medium/
+ * utm_campaign na URL de destino do anúncio — não precisa de código
+ * extra aqui, só usar essas tags nos links dos anúncios.
  * -----------------------------------------------------------------------
  */
 
