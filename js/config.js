@@ -394,8 +394,8 @@ const QUIZ_CONFIG = {
       "Compra única",
       "Você receberá seu relatório após a confirmação do pagamento.",
     ],
-    // Cole aqui a URL de checkout do seu produto na Kiwify.
-    checkoutUrl: "https://SEU-CHECKOUT-AQUI.com/checkout",
+    // URL de checkout do produto na Kiwify.
+    checkoutUrl: "https://pay.kiwify.com.br/7vfSHui",
     // Contador de urgência real e opcional. Deixe enabled:false enquanto
     // não houver uma promoção com prazo verdadeiro.
     countdown: {
