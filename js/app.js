@@ -35,6 +35,9 @@
     resultProfileTeaser: document.getElementById("result-profile-teaser"),
     lockedGrid: document.getElementById("locked-grid"),
     checkoutBtn: document.getElementById("checkout-btn"),
+    stickyCta: document.getElementById("sticky-cta"),
+    stickyCtaBtn: document.getElementById("sticky-cta-btn"),
+    stickyCtaPrice: document.getElementById("sticky-cta-price"),
   };
 
   /** @type {{currentIndex: number, answers: Array<{questionIndex:number, profile:string}>}} */
@@ -98,6 +101,14 @@
       heading.focus({ preventScroll: false });
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (name === "result") {
+      els.stickyCta.hidden = false;
+      requestAnimationFrame(() => els.stickyCta.classList.add("sticky-cta--visible"));
+    } else {
+      els.stickyCta.classList.remove("sticky-cta--visible");
+      els.stickyCta.hidden = true;
+    }
   }
 
   // -----------------------------------------------------------------
@@ -363,6 +374,12 @@
       Tracking.track("checkout_clicked", { value: offer.priceNow, profile: profileKey });
       window.location.href = buildCheckoutUrl(offer.checkoutUrl, profileKey);
     });
+
+    // Barra fixa: mesmo texto/preço e mesmo fluxo de clique do botão
+    // principal, só que sempre visível (sem precisar rolar a página).
+    els.stickyCtaBtn.textContent = offer.ctaText;
+    els.stickyCtaPrice.textContent = "por " + offer.priceNow;
+    els.stickyCtaBtn.addEventListener("click", () => els.checkoutBtn.click());
 
     initCountdown(offer.countdown);
   }
