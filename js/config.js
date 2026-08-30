@@ -473,8 +473,8 @@ const QUIZ_CONFIG = {
    * ------------------------------------------------------------------- */
   tracking: {
     metaPixelId: "", // ex: "1234567890123456"
-    googleAnalyticsId: "", // ex: "G-XXXXXXXXXX"
+    googleAnalyticsId: "G-GMQ8P8LGHB",
     googleTagManagerId: "", // ex: "GTM-XXXXXXX"
-    debug: true,
+    debug: false,
   },
 };
