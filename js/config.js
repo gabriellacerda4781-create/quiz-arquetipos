@@ -64,6 +64,18 @@ const QUIZ_CONFIG = {
   },
 
   /* ---------------------------------------------------------------------
+   * REPETIÇÃO DO TESTE
+   * -----------------------------------------------------------------------
+   * Quem já completou o teste volta direto para a tela de resultado
+   * (sem refazer as perguntas) por este período. Depois disso, o teste
+   * libera de novo automaticamente.
+   * ------------------------------------------------------------------- */
+  retakeCooldown: {
+    hours: 48,
+    kickerRepeat: "Você já fez esse teste. Aqui está o seu resultado.",
+  },
+
+  /* ---------------------------------------------------------------------
    * PERFIS
    * Cada perfil tem uma chave curta (usada no campo "profile" das opções
    * das perguntas), um nome de exibição e uma descrição-teaser mostrada

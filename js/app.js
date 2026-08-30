@@ -12,6 +12,7 @@
   const STORAGE_KEY = "quizArquetipos.progress.v1";
   const RESULT_STORAGE_KEY = QUIZ_CONFIG.delivery.resultStorageKey;
   const LETTERS = ["A", "B", "C", "D", "E", "F"];
+  const DEFAULT_RESULT_KICKER = "Seu resultado está pronto";
 
   const els = {
     app: document.getElementById("app"),
@@ -29,6 +30,7 @@
     questionText: document.getElementById("question-text"),
     optionsList: document.getElementById("options-list"),
     analyzingStep: document.getElementById("analyzing-step"),
+    resultKicker: document.getElementById("result-kicker"),
     resultProfileName: document.getElementById("result-profile-name"),
     resultProfileTeaser: document.getElementById("result-profile-teaser"),
     lockedGrid: document.getElementById("locked-grid"),
@@ -251,7 +253,12 @@
   // -----------------------------------------------------------------
   // Tela: Resultado + Oferta
   // -----------------------------------------------------------------
-  function renderResult(result) {
+  function renderResult(result, options = {}) {
+    const isRepeatVisit = !!options.isRepeatVisit;
+
+    els.resultKicker.textContent = isRepeatVisit
+      ? QUIZ_CONFIG.retakeCooldown.kickerRepeat
+      : DEFAULT_RESULT_KICKER;
     els.resultProfileName.textContent = result.primary.name;
     els.resultProfileTeaser.textContent = result.primary.teaser;
 
@@ -265,9 +272,33 @@
 
     showScreen("result");
     clearProgress();
-    saveLastResult(result.primary.key);
+    // Numa visita repetida, não renovamos o carimbo de tempo: a janela de
+    // 48h conta a partir da conclusão original do teste, não da revisita.
+    if (!isRepeatVisit) {
+      saveLastResult(result.primary.key);
+    }
 
-    Tracking.track("result_viewed", { profile: result.primary.key });
+    Tracking.track("result_viewed", { profile: result.primary.key, repeat: isRepeatVisit });
+  }
+
+  /**
+   * Se a pessoa já completou o teste dentro da janela de repetição
+   * configurada (QUIZ_CONFIG.retakeCooldown), retorna { profile, ts }.
+   * Caso contrário (nunca fez, ou já passou o prazo), retorna null e ela
+   * pode fazer o teste normalmente.
+   */
+  function getValidLastResult() {
+    try {
+      const raw = localStorage.getItem(RESULT_STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !QUIZ_CONFIG.profiles[parsed.profile]) return null;
+      const cooldownMs = QUIZ_CONFIG.retakeCooldown.hours * 60 * 60 * 1000;
+      if (Date.now() - parsed.ts > cooldownMs) return null;
+      return parsed;
+    } catch (e) {
+      return null;
+    }
   }
 
   /**
@@ -418,6 +449,13 @@
     initOffer();
 
     els.startBtn.addEventListener("click", startQuiz);
+
+    const lastResult = getValidLastResult();
+    if (lastResult) {
+      const result = { primary: QUIZ_CONFIG.profiles[lastResult.profile], secondary: null };
+      renderResult(result, { isRepeatVisit: true });
+      return;
+    }
 
     const saved = loadProgress();
     if (saved && saved.answers.length > 0 && saved.answers.length < QUIZ_CONFIG.questions.length) {
