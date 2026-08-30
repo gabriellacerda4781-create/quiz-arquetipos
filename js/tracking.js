@@ -1,0 +1,120 @@
+/**
+ * tracking.js
+ * -----------------------------------------------------------------------
+ * Camada fina de tracking. Não carrega nenhum script externo enquanto os
+ * IDs em QUIZ_CONFIG.tracking estiverem vazios — assim o site continua
+ * leve por padrão. Quando você preencher um ID, o script correspondente
+ * é injetado automaticamente na primeira chamada.
+ *
+ * Eventos disparados pelo app.js:
+ *   page_view, quiz_started, question_answered, quiz_completed,
+ *   result_viewed, checkout_clicked, purchase
+ * -----------------------------------------------------------------------
+ */
+
+const Tracking = (() => {
+  const cfg = QUIZ_CONFIG.tracking || {};
+  let gtmLoaded = false;
+  let gaLoaded = false;
+  let pixelLoaded = false;
+
+  function loadScript(src, onload) {
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = src;
+    if (onload) s.onload = onload;
+    document.head.appendChild(s);
+    return s;
+  }
+
+  function ensureGoogleTagManager() {
+    if (gtmLoaded || !cfg.googleTagManagerId) return;
+    gtmLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    // TODO: insira o ID do GTM em QUIZ_CONFIG.tracking.googleTagManagerId
+    loadScript(`https://www.googletagmanager.com/gtm.js?id=${cfg.googleTagManagerId}`);
+  }
+
+  function ensureGoogleAnalytics() {
+    if (gaLoaded || !cfg.googleAnalyticsId) return;
+    gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      window.dataLayer.push(arguments);
+    }
+    window.gtag = window.gtag || gtag;
+    window.gtag("js", new Date());
+    // TODO: insira o ID do GA4 em QUIZ_CONFIG.tracking.googleAnalyticsId
+    window.gtag("config", cfg.googleAnalyticsId);
+    loadScript(`https://www.googletagmanager.com/gtag/js?id=${cfg.googleAnalyticsId}`);
+  }
+
+  function ensureMetaPixel() {
+    if (pixelLoaded || !cfg.metaPixelId) return;
+    pixelLoaded = true;
+    /* eslint-disable */
+    (function (f, b, e, v, n, t, s) {
+      if (f.fbq) return;
+      n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n;
+      n.push = n;
+      n.loaded = true;
+      n.version = "2.0";
+      n.queue = [];
+      t = b.createElement(e);
+      t.async = true;
+      t.src = v;
+      s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s);
+    })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    /* eslint-enable */
+    // TODO: insira o ID do Meta Pixel em QUIZ_CONFIG.tracking.metaPixelId
+    window.fbq("init", cfg.metaPixelId);
+  }
+
+  // Mapa de eventos internos -> nomes de evento padrão do Meta Pixel.
+  const metaEventMap = {
+    page_view: "PageView",
+    quiz_started: "StartTrial",
+    quiz_completed: "CompleteRegistration",
+    checkout_clicked: "InitiateCheckout",
+    purchase: "Purchase",
+  };
+
+  function init() {
+    ensureGoogleTagManager();
+    ensureGoogleAnalytics();
+    ensureMetaPixel();
+    track("page_view");
+  }
+
+  function track(eventName, params = {}) {
+    if (cfg.debug) {
+      // eslint-disable-next-line no-console
+      console.log("[tracking]", eventName, params);
+    }
+
+    if (cfg.googleAnalyticsId && window.gtag) {
+      window.gtag("event", eventName, params);
+    }
+
+    if (cfg.googleTagManagerId) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: eventName, ...params });
+    }
+
+    if (cfg.metaPixelId && window.fbq) {
+      const metaName = metaEventMap[eventName];
+      if (metaName) {
+        window.fbq("track", metaName, params);
+      } else {
+        window.fbq("trackCustom", eventName, params);
+      }
+    }
+  }
+
+  return { init, track };
+})();

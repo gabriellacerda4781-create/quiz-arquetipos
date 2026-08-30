@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Descubra seu Arquétipo | Teste Gratuito</title>
+<meta name="description" content="Responda algumas perguntas rápidas e descubra qual arquétipo combina mais com a sua forma de pensar, agir e se relacionar. Teste gratuito, resultado personalizado." />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#5b3df0" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Descubra seu Arquétipo" />
+<meta property="og:description" content="Responda algumas perguntas rápidas e descubra qual arquétipo combina mais com a sua forma de pensar, agir e se relacionar." />
+<meta property="og:locale" content="pt_BR" />
+<!-- TODO: adicionar og:image e og:url com o domínio final -->
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<a class="visually-hidden" href="#main">Pular para o conteúdo</a>
+
+<div id="app">
+  <!-- Pausa de reforço entre perguntas: escurece/desfoca o fundo e mostra
+       a mensagem centralizada. Puramente decorativo, sem interação. -->
+  <div id="message-overlay" class="message-overlay" aria-live="polite" hidden>
+    <div class="message-overlay__card">
+      <p id="message-overlay-text"></p>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ======================= LANDING ======================= -->
+    <section id="screen-landing" class="screen" aria-labelledby="landing-headline">
+      <div class="container landing">
+        <span class="landing-badge">Autoconhecimento</span>
+        <h1 id="landing-headline">Descubra o que o seu jeito de pensar revela sobre você.</h1>
+        <p class="landing-sub" id="landing-subheadline"></p>
+
+        <ul class="landing-bullets" id="landing-bullets"></ul>
+
+        <p class="landing-social-proof" id="landing-social-proof" hidden></p>
+
+        <div class="landing-cta-wrap">
+          <button type="button" class="btn-primary" id="start-quiz-btn"></button>
+          <p class="landing-time-note" id="landing-time-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= QUIZ ======================= -->
+    <section id="screen-quiz" class="screen" hidden aria-labelledby="question-text">
+      <div class="container">
+        <div class="quiz-progress-wrap">
+          <p class="progress-label" id="progress-label">Pergunta 1 de 17</p>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progresso do teste">
+            <div class="progress-fill" id="progress-bar-fill"></div>
+          </div>
+        </div>
+
+        <h2 class="question-text" id="question-text"></h2>
+        <ul class="options-list" id="options-list"></ul>
+      </div>
+    </section>
+
+    <!-- ======================= ANALYZING ======================= -->
+    <section id="screen-analyzing" class="screen" hidden aria-labelledby="analyzing-heading">
+      <div class="container analyzing">
+        <div class="spinner" role="status" aria-hidden="true"></div>
+        <h2 id="analyzing-heading" class="visually-hidden">Analisando suas respostas</h2>
+        <p class="analyzing-step" id="analyzing-step" aria-live="polite">Analisando suas respostas...</p>
+      </div>
+    </section>
+
+    <!-- ======================= RESULTADO + OFERTA ======================= -->
+    <section id="screen-result" class="screen" hidden aria-labelledby="result-profile-name">
+      <div class="container">
+
+        <div class="result-reveal">
+          <p class="result-kicker">Seu resultado está pronto</p>
+          <h2 class="result-profile-name" id="result-profile-name"></h2>
+          <p class="result-profile-teaser" id="result-profile-teaser"></p>
+        </div>
+
+        <div class="locked-section">
+          <h3 class="section-title">Existe muito mais no seu arquétipo...</h3>
+          <p class="section-sub">Estes pontos fazem parte da sua análise completa.</p>
+          <div class="locked-grid" id="locked-grid"></div>
+        </div>
+
+        <div class="offer">
+          <h3 class="offer-headline" id="offer-headline"></h3>
+          <p class="offer-subheadline" id="offer-subheadline"></p>
+
+          <div class="offer-product-card">
+            <p class="offer-product-name" id="offer-product-name"></p>
+            <div class="offer-price-row">
+              <span class="offer-price-from" id="offer-price-from"></span>
+              <span class="offer-price-now" id="offer-price-now"></span>
+            </div>
+          </div>
+
+          <div class="offer-countdown" id="offer-countdown" hidden>
+            <span id="countdown-label"></span>
+            <strong id="countdown-time">00:00:00</strong>
+          </div>
+
+          <button type="button" class="btn-primary btn-primary--accent" id="checkout-btn"></button>
+
+          <ul class="offer-trust-notes" id="offer-trust-notes"></ul>
+        </div>
+
+        <div class="trust-section">
+          <h2 id="trust-about-title"></h2>
+          <p id="trust-about-text"></p>
+        </div>
+
+        <footer class="site-footer">
+          <nav aria-label="Links legais">
+            <a href="privacidade.html">Política de Privacidade</a>
+            <a href="termos.html">Termos de Uso</a>
+            <a href="mailto:contato@seudominio.com.br" id="trust-contact-email"></a>
+          </nav>
+          <p>&copy; <span id="footer-year"></span> Teste de Arquétipos. Todos os direitos reservados.</p>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>document.getElementById("footer-year").textContent = new Date().getFullYear();</script>
+<!-- Config, tracking e lógica do quiz (sem dependências externas) -->
+<script src="js/config.js"></script>
+<script src="js/tracking.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Seu Arquétipo Completo | Teste de Arquétipos</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#5b3df0" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="app">
+  <main id="main">
+    <section class="screen screen--visible">
+      <div class="container" style="padding-top: 32px;">
+
+        <!-- Mostrado quando conseguimos identificar o arquétipo (via URL ou localStorage) -->
+        <div id="report-content" hidden>
+          <div class="result-reveal">
+            <p class="result-kicker">Seu relatório completo</p>
+            <h1 class="result-profile-name" id="report-profile-name"></h1>
+            <p class="result-profile-teaser" id="report-profile-teaser"></p>
+          </div>
+
+          <div id="report-sections"></div>
+
+          <div class="trust-section">
+            <p id="report-support-text"></p>
+          </div>
+
+          <footer class="site-footer">
+            <nav aria-label="Links legais">
+              <a href="privacidade.html">Política de Privacidade</a>
+              <a href="termos.html">Termos de Uso</a>
+              <a href="mailto:contato@seudominio.com.br" id="report-contact-email"></a>
+            </nav>
+          </footer>
+        </div>
+
+        <!-- Mostrado se não foi possível identificar o arquétipo automaticamente -->
+        <div id="report-fallback" class="report-fallback" hidden>
+          <h1>Não conseguimos localizar seu relatório automaticamente</h1>
+          <p>Isso pode acontecer se você abriu este link em outro navegador ou dispositivo diferente do que usou para fazer o teste.</p>
+          <p>Envie um e-mail para <a href="mailto:contato@seudominio.com.br" id="fallback-contact-email">contato@seudominio.com.br</a> informando o e-mail usado na compra que localizamos e enviamos seu relatório manualmente.</p>
+          <p><a href="index.html">&larr; Voltar ao início</a></p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/relatorio.js"></script>
+</body>
+</html>
