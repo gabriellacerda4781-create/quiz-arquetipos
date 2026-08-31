@@ -24,7 +24,7 @@ const QUIZ_CONFIG = {
    * TEXTOS DA TELA INICIAL (LANDING)
    * ------------------------------------------------------------------- */
   landing: {
-    headline: "Descubra o que o seu jeito de pensar revela sobre você.",
+    headline: "Qual arquétipo combina com você?",
     subheadline:
       "Responda 17 perguntas rápidas e descubra o arquétipo que mais combina com sua forma de pensar, agir e se relacionar.",
     bullets: ["Teste gratuito", "17 perguntas", "Resultado personalizado"],
